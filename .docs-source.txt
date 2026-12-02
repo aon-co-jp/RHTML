@@ -1,3 +1,3 @@
 source: aon-co-jp/RS-HTML
-commit: 1266cd1b91ebf2fcee5ad7261e4faf5c2577f8c9
-updated: 2026-11-27T06:14:16Z
+commit: 9ce150b24189f79aa731d3862a9a30083608900a
+updated: 2026-12-02T05:54:31Z
