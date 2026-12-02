@@ -1,4 +1,4 @@
-# 開発方針＆開発環境ルール(RS-HTML)
+# 開発方針＆開発環境ルール(RHTML)
 
 作業ドライブは`F:\runo`。この節は[`open-raid-z`](https://github.com/aon-co-jp/open-raid-z)の`CLAUDE.md`を正本とし、各プロジェクトへコピーして同期する方針に準じる。
 
@@ -6,7 +6,7 @@
 
 `RTHML`(GitHub上の実名、ローカルフォルダ名は`RHTML`)→`RS-HTML`へrename済み
 (typoだった`RTHML`表記も同時に解消)。`aruaru.pro`向けのフロント基盤整備に
-合わせた`RFrontEnd`傘下のネーミング統一の一環(`RS-CSS`・`RS-GraphQL`・
+合わせた`RFrontEnd`傘下のネーミング統一の一環(`RCSS`・`RS-GraphQL`・
 `RNode.js`も同時に改称)。crate名(`rhtml5`)・依存元(`RBootStrap`・
 `RS-React`の`dom_bridge`フィーチャ)からの参照はpath文字列のみ更新し、
 crate名自体は変更していない(依存関係の広さに対して名前変更の効果が
