@@ -22,6 +22,7 @@ enum State {
     TagName,
     BeforeAttributeName,
     AttributeName,
+    AfterAttributeName,
     BeforeAttributeValue,
     AttributeValueDoubleQuoted,
     AttributeValueSingleQuoted,
@@ -187,10 +188,18 @@ impl<'sink, S: TokenSink> Tokenizer<'sink, S> {
                     self.state = State::AttributeName;
                 }
             }
+            State::AfterAttributeName => {
+                if c == '=' {
+                    self.state = State::BeforeAttributeValue;
+                } else if !c.is_whitespace() {
+                    self.commit_current_attr();
+                    self.state = State::BeforeAttributeName;
+                    self.step(c);
+                }
+            }
             State::AttributeName => {
                 if c.is_whitespace() {
-                    self.state = State::BeforeAttributeName;
-                    self.commit_current_attr();
+                    self.state = State::AfterAttributeName;
                 } else if c == '=' {
                     self.state = State::BeforeAttributeValue;
                 } else if c == '/' {
@@ -464,4 +473,10 @@ mod tests {
         assert!(tokens.iter().any(|t| matches!(t, Token::StartTag { name, .. } if name == "html")));
         assert!(tokens.iter().any(|t| matches!(t, Token::EndTag { name } if name == "html")));
     }
+}
+
+#[test]
+fn whitespace_around_equals_keeps_value_and_boolean_attributes() {
+    let html = crate::parse_document("<input disabled CLASS \t = 'btn d-flex' required >");
+    assert_eq!(html.to_html(), r#"<input disabled class="btn d-flex" required>"#);
 }
