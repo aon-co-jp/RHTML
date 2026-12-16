@@ -9,7 +9,7 @@
 //! 対応済み: テキスト・開始タグ(引用符あり/なし属性値、
 //! 自己終了タグ)・終了タグ・コメント・DOCTYPE・EOF。
 //! 未対応(次段階): CDATA区間、文字参照(`&amp;`等)のデコード、
-//! `<script>`/`<style>`の生テキストモード、不正入力に対する
+//! script の二重エスケープ状態、不正入力に対する
 //! パースエラー回復規則(仕様上のerror recovery)。
 
 use crate::token::{Attribute, Token, TokenSink};
@@ -101,14 +101,39 @@ impl<'sink, S: TokenSink> Tokenizer<'sink, S> {
             self.sink.process_token(Token::EndTag { name });
         } else {
             let attrs = std::mem::take(&mut self.current_attrs);
+            let text_only = !self.current_tag_self_closing
+                && matches!(name.as_str(), "script" | "style" | "textarea" | "title");
             self.sink.process_token(Token::StartTag {
-                name,
+                name: name.clone(),
                 attrs,
                 self_closing: self.current_tag_self_closing,
             });
+            if text_only {
+                self.consume_text_body(&name);
+            }
         }
         self.current_tag_self_closing = false;
         self.current_tag_is_end = false;
+    }
+
+    // Stop just before the matching end tag so normal tag parsing resumes there.
+    // As in Data, character references are retained for verbatim serialization.
+    fn consume_text_body(&mut self, name: &str) {
+        while let Some(&c) = self.chars.get(self.pos + 1) {
+            if c == '<' {
+                let tail = &self.chars[self.pos + 2..];
+                if tail.len() > name.len() + 1
+                    && tail[0] == '/'
+                    && tail[1..=name.len()].iter().zip(name.chars())
+                        .all(|(a, b)| a.eq_ignore_ascii_case(&b))
+                    && matches!(tail[name.len() + 1], '>' | '/' | ' ' | '\n' | '\r' | '\t' | '\x0c')
+                {
+                    break;
+                }
+            }
+            self.char_buf.push(c);
+            self.pos += 1;
+        }
     }
 
     fn commit_current_attr(&mut self) {
@@ -383,6 +408,23 @@ pub fn tokenize<S: TokenSink>(input: &str, sink: &mut S) {
 mod tests {
     use super::*;
     use crate::token::{CollectingSink, Token};
+
+    #[test]
+    fn text_elements_keep_embedded_markup_and_resume_at_matching_end_tag() {
+        for name in ["script", "style", "textarea", "title"] {
+            let body = format!(r#"<B class='example'>日本語</B> &amp; </{name}Extra> a<b"#);
+            let input = format!("<{name}>{body}</{} ><p>ok</p>", name.to_uppercase());
+            assert_eq!(crate::parse_document(&input).to_html(),
+                format!("<{name}>{body}</{name}><p>ok</p>"));
+        }
+    }
+
+    #[test]
+    fn incomplete_raw_text_is_kept_at_eof() {
+        let tokens = tokenize_all("<script>if (a<b) x = '</scr");
+        assert_eq!(tokens[1], Token::Characters("if (a<b) x = '</scr".into()));
+        assert_eq!(tokens[2], Token::Eof);
+    }
 
     fn tokenize_all(input: &str) -> Vec<Token> {
         let mut sink = CollectingSink::default();
