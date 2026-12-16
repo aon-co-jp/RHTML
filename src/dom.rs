@@ -83,7 +83,7 @@ pub fn serialize_node(node: &Node, out: &mut String) {
                 if attr.value.is_empty() {
                     out.push_str(&format!(" {}", attr.name));
                 } else {
-                    out.push_str(&format!(" {}=\"{}\"", attr.name, attr.value));
+                    out.push_str(&format!(" {}=\"{}\"", attr.name, attr.value.replace('"', "&quot;")));
                 }
             }
             out.push('>');
@@ -239,4 +239,11 @@ mod tests {
         let doc = parse_document(r#"<img src="x.png">"#);
         assert_eq!(doc.to_html(), r#"<img src="x.png">"#);
     }
+}
+
+#[test]
+fn preserves_quoted_attributes_on_reparse() {
+    let html = parse_document(r#"<div title='He said "hello" &amp; left'></div>"#).to_html();
+    assert_eq!(html, r#"<div title="He said &quot;hello&quot; &amp; left"></div>"#);
+    assert_eq!(parse_document(&html).to_html(), html);
 }
