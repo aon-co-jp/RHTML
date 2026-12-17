@@ -23,3 +23,15 @@ Tokenize a heading containing `&amp;` and compare the start tag, decoded text an
 `&amp;` を含む見出しをトークン化し、開始タグ、復号したテキスト、終了タグの順序を照合します。
 
 Record the revision, environment, expected and actual results. / 対象コミット、環境、期待値、実測値を記録します。
+
+## RHTML — proposed migration trial / 移行試験案
+
+Prototype the same form as a Rust macro and a `.rhtml` component with template, script and style sections. Compare the resulting HTML and source locations.
+
+Preserve escaping and report malformed markup at the original line. Component syntax remains open.
+
+同じフォームを Rust マクロと、template、script、style に分けた `.rhtml` 部品で試作し、生成 HTML とソース位置を比較します。
+
+エスケープを維持し、不正なマークアップを元の行番号で報告します。部品構文は未決です。
+
+[Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
