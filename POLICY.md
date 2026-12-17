@@ -31,3 +31,11 @@ Preserve escaping and report malformed markup at the original line. Component sy
 Use one versionless Cosmo graph with trusted operations or generated ConnectRPC. No REST. Before subgraph or Protobuf deployment, run `wgc subgraph check` in CI. Deprecate fields and verify zero usage before removal.
 
 通信には Cosmo の単一グラフと許可済み操作または生成した ConnectRPC を使い、REST と版別経路は設けません。サブグラフや Protobuf の配備前に CI で `wgc subgraph check` を実行します。項目は非推奨化し、利用ゼロを確認してから削除します。
+
+## Open choice / 未決の選択肢
+
+Rust macros integrate with type checking. A single .rhtml file helps designers but needs tooling and source mapping.
+
+Rust マクロは型検査と統合しやすく、単一の .rhtml ファイルはデザイナーが扱いやすい一方、専用ツールとソース位置の対応付けが必要です。
+
+Keep the current default until the trial in PORTING.md records benefits, costs and a rollback path. / PORTING.md の試行で利点、費用、戻し方を記録するまでは現行の既定値を維持します。
