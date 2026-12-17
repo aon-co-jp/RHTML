@@ -162,3 +162,11 @@ Tokenize a heading containing `&amp;` and compare the start tag, decoded text an
 `&amp;` を含む見出しをトークン化し、開始タグ、復号したテキスト、終了タグの順序を照合します。
 
 [PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
+
+## Design proposal / 設計案
+
+Prototype the same form as a Rust macro and a `.rhtml` component with template, script and style sections. Compare the resulting HTML and source locations.
+
+同じフォームを Rust マクロと、template、script、style に分けた `.rhtml` 部品で試作し、生成 HTML とソース位置を比較します。
+
+[Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
