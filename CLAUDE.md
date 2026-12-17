@@ -227,3 +227,11 @@ Preserve escaping and report malformed markup at the original line. Component sy
 エスケープを維持し、不正なマークアップを元の行番号で報告します。部品構文は未決です。
 
 Check [PORTING.md](PORTING.md) and [POLICY.md](POLICY.md). Keep proposals separate from measured results. / 設計案と実測結果を区別します。 [AGENTS.md](AGENTS.md)
+
+## Open choice / 未決の選択肢
+
+Compare a single approach with a hybrid and selective reuse. Explain the added maintenance cost for solo and team projects. Keep the following trial provisional. / 単独採用、併用、長所だけを取り入れる案を比較し、個人・チーム別に保守負担を示します。以下は未決の試行案です。
+
+Prototype both on one form. Share a representation only if escaped output and diagnostic locations agree.
+
+同じフォームで両方式を試し、エスケープ後の出力と診断位置が一致する場合に中間表現の共通化を検討します。

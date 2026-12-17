@@ -35,3 +35,17 @@ Preserve escaping and report malformed markup at the original line. Component sy
 エスケープを維持し、不正なマークアップを元の行番号で報告します。部品構文は未決です。
 
 [Reaxt](https://github.com/aon-co-jp/Reaxt/blob/main/HYBRID.md) · [Rnpm](https://github.com/aon-co-jp/Rnpm)
+
+## Open choice / 未決の選択肢
+
+Rust macros integrate with type checking. A single .rhtml file helps designers but needs tooling and source mapping.
+
+Rust マクロは型検査と統合しやすく、単一の .rhtml ファイルはデザイナーが扱いやすい一方、専用ツールとソース位置の対応付けが必要です。
+
+**Trial proposal / 試行案**
+
+Prototype both on one form. Share a representation only if escaped output and diagnostic locations agree.
+
+同じフォームで両方式を試し、エスケープ後の出力と診断位置が一致する場合に中間表現の共通化を検討します。
+
+Record the baseline, identical input, observed difference and reversal condition. / 基準構成、共通入力、実測差、元に戻す条件を記録します。
